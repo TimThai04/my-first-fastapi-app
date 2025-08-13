@@ -1,0 +1,32 @@
+import os
+from pymongo import MongoClient
+from dotenv import load_dotenv
+from urllib.parse import quote_plus
+
+load_dotenv()  # Load environment variables from .env file
+
+# Load environment variables from .env fileload_dotenv()
+# Get the MongoDB connection string from environment variables
+MONGODB_USERNAME = os.getenv("MONGODB_USERNAME", "")
+MONGODB_PASSWORD = os.getenv("MONGODB_PASSWORD", "")
+DATABASE_NAME = os.getenv("DATABASE_NAME", "")
+
+# Construct the URL to our mongodb, obtain the template from MongoDB Atlas portal
+MONGODB_URL = f"mongodb+srv://{quote_plus(MONGODB_USERNAME)}:{quote_plus(MONGODB_PASSWORD)}@cluster0.9fpfhw0.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0"
+
+# Create the MongoDB client\
+client = MongoClient(MONGODB_URL)
+
+# Get the database
+database = client[DATABASE_NAME]
+
+# Test the connection (optional but helpful for debugging)
+def ping_database():
+    try:
+        # The ping command is a simple way to test if the database is accessible
+        client.admin.command("ping")
+        print("Successfully connected to MongoDB!")
+        return True
+    except Exception as e:
+        print(f"Error connecting to MongoDB: {e}")
+        return False
